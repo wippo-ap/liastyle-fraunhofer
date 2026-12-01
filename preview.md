@@ -198,13 +198,15 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
 
 Klicke auf eine Karte, um die Rückseite zu sehen. Ein weiterer Klick zeigt wieder die Vorderseite. Mit der Tastatur: Karte über **Tab** auswählen und mit **Enter** oder **Leertaste** umdrehen.
 
+Alle Karten sind gleich hoch. Lange Texte lassen sich innerhalb der Karte mit Mausrad, Trackpad oder einer Wischbewegung scrollen. Probiere die lange Rückseite der ersten Karte und die lange Vorderseite der dritten Karte aus.
+
 <div class="fh-flipcard-grid">
 
 <details class="fh-flipcard">
 <summary>
 <span class="fh-flipcard-inner">
 <span class="fh-flipcard-front">Woran erkennt ihr gute Teamarbeit?</span>
-<span class="fh-flipcard-back">An klaren Zielen, offener Kommunikation und gemeinsam getragener Verantwortung.</span>
+<span class="fh-flipcard-back"><strong>Gute Teamarbeit im Alltag</strong><br><br>Gute Teamarbeit erkennt ihr an klaren Zielen, offener Kommunikation und gemeinsam getragener Verantwortung. Zu Beginn eines Vorhabens sollte jede Person wissen, welches Ergebnis angestrebt wird und welchen Beitrag sie dazu leisten kann. Klärt gemeinsam, welche Aufgaben zuerst erledigt werden müssen, wer Entscheidungen trifft und wann ihr euch wieder abstimmt.<br><br>Während der Zusammenarbeit hilft es, Fragen früh zu stellen und unterschiedliche Sichtweisen einzubeziehen. Macht Fortschritte sichtbar und sprecht Hindernisse an, bevor daraus größere Probleme entstehen. Ein kurzer regelmäßiger Austausch kann dafür ausreichen. Wichtig ist, dass alle Beteiligten Gelegenheit haben, ihre Beobachtungen und Vorschläge einzubringen.<br><br>Auch Rückmeldungen gehören dazu. Beschreibt möglichst konkret, was gut funktioniert hat und was ihr beim nächsten Mal anders machen möchtet. Bezieht euch dabei auf beobachtbare Situationen und gemeinsame Ziele. So entstehen Vereinbarungen, die im Arbeitsalltag tatsächlich überprüft werden können.<br><br>Zum Abschluss reflektiert das Team nicht nur das Ergebnis, sondern auch den Weg dorthin. Welche Absprachen waren hilfreich? Wo fehlten Informationen? Welche Aufgaben sollten künftig anders verteilt werden? Haltet die wichtigsten Erkenntnisse fest und wählt eine konkrete Verbesserung für das nächste gemeinsame Vorhaben.<br><br><strong>Ende des Beispiels:</strong> Die Karte ist trotz des langen Textes genauso hoch wie ihre Nachbarkarten. Klicke auf das Umschalt-Symbol, um wieder die Vorderseite zu sehen.</span>
 </span>
 <span class="fh-flipcard-icon" aria-hidden="true">⟳</span>
 </summary>
@@ -223,7 +225,7 @@ Klicke auf eine Karte, um die Rückseite zu sehen. Ein weiterer Klick zeigt wied
 <details class="fh-flipcard">
 <summary>
 <span class="fh-flipcard-inner">
-<span class="fh-flipcard-front">Auch ein Bild kann eine Antwort sein. Drehe diese Karte um.</span>
+<span class="fh-flipcard-front"><strong>Auch ein Bild kann eine Antwort sein.</strong><br><br>Diese Vorderseite enthält bewusst mehr Text, damit du das Scrollen vor dem Umdrehen ausprobieren kannst. Die Höhe der Karte bleibt dabei unverändert und entspricht der Höhe aller anderen Karten im Raster.<br><br>Denke an eine Situation, in der mehrere Personen unterschiedliche Ideen zu einer gemeinsamen Aufgabe beigetragen haben. Wie wurden diese Vorschläge gesammelt? Was hat geholfen, Gemeinsamkeiten zu erkennen? Wo war eine weitere Abstimmung nötig?<br><br>Scrolle innerhalb dieser Karte bis zum Ende. Die benachbarten Karten behalten dabei ihre Position. Das Umschalt-Symbol oben rechts bleibt erreichbar, auch wenn du bereits weiter unten im Text bist.<br><br><strong>Ende der Vorderseite:</strong> Drehe die Karte jetzt um. Auf der Rückseite siehst du ein Bild als möglichen Ausgangspunkt für ein Gespräch über unterschiedliche Perspektiven.</span>
 <span class="fh-flipcard-back fh-flipcard-image"><img src="preview-assets/module.svg" alt="Abstraktes Muster aus hellgrünen und dunkelgrünen Flächen mit weißem Kreis"></span>
 </span>
 <span class="fh-flipcard-icon" aria-hidden="true">⟳</span>
@@ -234,7 +236,7 @@ Klicke auf eine Karte, um die Rückseite zu sehen. Ein weiterer Klick zeigt wied
 
 **Verwendete Klassen:** `fh-flipcard` gestaltet eine einzelne Karte, `fh-flipcard-grid` ordnet mehrere Karten nebeneinander und auf schmalen Bildschirmen untereinander an. `fh-flipcard-inner` enthält die beiden Seiten `fh-flipcard-front` und `fh-flipcard-back`. `fh-flipcard-icon` zeigt das Umschalt-Symbol oben rechts.
 
-**Text oder Bild:** Ergänze für eine Bildseite die Klasse `fh-flipcard-image` an der Vorder- oder Rückseite und ersetze den Text durch ein `<img>` mit Bildpfad und aussagekräftigem `alt`-Text. Beide Seiten können unabhängig voneinander Text oder Bild enthalten, auch Bild–Bild ist möglich. Bilder füllen die Seite aus und werden bei Bedarf zugeschnitten. Längere Texte vergrößern die Karte, ohne beim Umdrehen die Höhe zu ändern.
+**Text oder Bild:** Ergänze für eine Bildseite die Klasse `fh-flipcard-image` an der Vorder- oder Rückseite und ersetze den Text durch ein `<img>` mit Bildpfad und aussagekräftigem `alt`-Text. Beide Seiten können unabhängig voneinander Text oder Bild enthalten, auch Bild–Bild ist möglich. Bilder füllen die Seite aus und werden bei Bedarf zugeschnitten. Das Raster gibt allen Karten dieselbe Höhe von `32rem`. Längere Texte werden auf Vorder- und Rückseite innerhalb dieser Fläche scrollbar. Die Höhe lässt sich für das gesamte Raster über die CSS-Variable `--fh-flipcard-height` anpassen.
 
 ## Hero
 

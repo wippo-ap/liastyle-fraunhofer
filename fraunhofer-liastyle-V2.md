@@ -300,7 +300,7 @@ Die Karte ist kein Link. Für eine komplett anklickbare Karte `.fh-tile` verwend
 
 | Bestandteil | Element oder Klasse | Aufgabe |
 | --- | --- | --- |
-| Raster, optional | `<div class="fh-flipcard-grid">` | Ordnet mehrere Karten je nach verfügbarer Breite in einer oder mehreren Spalten an |
+| Raster, optional | `<div class="fh-flipcard-grid">` | Ordnet gleich hohe Karten je nach verfügbarer Breite in einer oder mehreren Spalten an |
 | Karte | `<details class="fh-flipcard">` | Speichert den Umschaltzustand einer einzelnen Karte |
 | Klickfläche | `<summary>` | Ermöglicht Klick, Tippen und Tastaturbedienung auf beiden Seiten |
 | Drehbarer Container | `<span class="fh-flipcard-inner">` | Umschließt Vorder- und Rückseite |
@@ -346,7 +346,8 @@ Die Karte ist kein Link. Für eine komplett anklickbare Karte `.fh-tile` verwend
 **Darstellung und Bedienung:**
 
 - Textseiten haben eine weiße Fläche, einen grünen oberen Rand, einen dünnen grauen Rahmen und einen leichten Schatten. Bilder füllen ihre Seite ohne grünen oberen Rand aus.
-- Vorder- und Rückseite bestimmen gemeinsam die Kartenhöhe. Längerer Text vergrößert die Karte; beim Umdrehen bleibt ihre Höhe gleich.
+- Alle Karten im Raster haben eine feste gemeinsame Höhe von standardmäßig `32rem`, auch bei mehreren Zeilen. Die CSS-Variable `--fh-flipcard-height` am Raster steuert diese Höhe. Einzelne Karten ohne Raster verwenden ebenfalls `32rem`.
+- Langer Text wird auf Vorder- und Rückseite innerhalb der Karte scrollbar. Mit Mausrad, Trackpad oder Wischbewegung lässt sich der gesamte Text lesen, ohne die Karte zu vergrößern. Kurze Texte bleiben vertikal zentriert; lange Texte beginnen oben. Das Umschalt-Symbol bleibt beim Scrollen an seinem Platz.
 - Ein Klick oder Tippen dreht die Karte um, ein weiterer zeigt wieder die Vorderseite. Mit **Tab** wird die Karte ausgewählt, mit **Enter** oder **Leertaste** umgedreht. Der Tastaturfokus erhält einen sichtbaren Rahmen.
 - Jede Karte lässt sich unabhängig umdrehen. Mit `<details class="fh-flipcard" open>` wird zunächst die Rückseite angezeigt.
 - Die jeweils andere Seite ist ausgeblendet, auch für Screenreader. Das rein dekorative Umschalt-Symbol erhält `aria-hidden="true"`.
@@ -361,7 +362,7 @@ Die Karte ist kein Link. Für eine komplett anklickbare Karte `.fh-tile` verwend
 - Für weitere Karten den vollständigen `<details>`-Block kopieren. Keine eigenen IDs, Checkboxen, Skripte oder Klick-Handler ergänzen.
 - Einen kurzen Bedienhinweis vor die Karten setzen, etwa: „Klicke auf eine Karte, um die Rückseite zu sehen. Mit der Tastatur: Tab, dann Enter oder Leertaste.“
 
-`preview.md` enthält im Abschnitt **Flipcards** drei funktionsfähige Beispiele mit Text–Text, Bild–Text und Text–Bild. Diese verwenden das mitgelieferte Bild `preview-assets/module.svg`.
+`preview.md` enthält im Abschnitt **Flipcards** drei funktionsfähige Beispiele mit Text–Text, Bild–Text und Text–Bild. Diese verwenden das mitgelieferte Bild `preview-assets/module.svg`. Die erste Karte hat eine lange Rückseite und die dritte eine lange Vorderseite, um Scrollen und gleiche Kartenhöhen zu prüfen.
 
 ## 6. Vollständiger Katalog der eigenen CSS-Klassen
 
@@ -416,7 +417,8 @@ Vor der Ausgabe prüfen:
 - Enthält jedes Akkordeon `<summary>` und `fh-accordion-content`?
 - Enthält jede Flipcard beide Seiten in `fh-flipcard-inner` innerhalb von `<summary>` und das Umschalt-Symbol als separates Geschwisterelement?
 - Haben Flipcard-Bildseiten die Zusatzklasse `fh-flipcard-image`, einen gültigen Bildpfad und einen passenden Alternativtext?
-- Sind die Flipcards per Klick und Tastatur bedienbar, und bleiben längere Texte bei schmaler Ansicht lesbar?
+- Sind die Flipcards per Klick und Tastatur umdrehbar, und lassen sich längere Texte auf beiden Seiten vollständig scrollen?
+- Bleiben alle Karten im Raster gleich hoch, auch wenn sie in einer schmalen Ansicht auf mehrere Zeilen umbrechen?
 - Werden automatisch erzeugte Pfeile und „Mehr erfahren →“ nicht verdoppelt?
 - Ist gewöhnlicher Inhalt weiterhin als Markdown geschrieben?
 

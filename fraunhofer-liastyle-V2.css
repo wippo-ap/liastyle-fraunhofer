@@ -755,6 +755,7 @@ select:focus,
 --------------------------------------------------------- */
 
 .fh-flipcard-grid {
+  --fh-flipcard-height: 32rem;
   display: grid !important;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)) !important;
   gap: 2rem !important;
@@ -808,21 +809,14 @@ select:focus,
 
 .fh-flipcard-inner {
   display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   width: 100%;
+  height: var(--fh-flipcard-height, 32rem);
   min-width: 0;
-  min-height: 24rem;
+  min-height: 0;
   transform-style: preserve-3d;
   transition: transform 0.4s ease;
-}
-
-/* Quadratische Mindestfläche; längere Texte dürfen die Höhe erweitern. */
-.fh-flipcard-inner::before {
-  content: "";
-  grid-area: 1 / 1;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  align-self: start;
-  pointer-events: none;
 }
 
 .fh-flipcard[open] .fh-flipcard-inner {
@@ -832,11 +826,12 @@ select:focus,
 .fh-flipcard-front,
 .fh-flipcard-back {
   display: block !important;
-  align-content: center !important;
+  align-content: safe center !important;
   grid-area: 1 / 1;
   position: relative;
   box-sizing: border-box;
   min-width: 0;
+  min-height: 0;
   padding: 4.5rem 1.8rem 2rem !important;
   border: 1px solid var(--fh-line-soft) !important;
   border-top: 5px solid var(--fh-green) !important;
@@ -849,12 +844,15 @@ select:focus,
   line-height: 1.55 !important;
   text-align: left !important;
   overflow-wrap: anywhere;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
   backface-visibility: hidden;
   transition: visibility 0s linear 0.2s;
 }
 
 /* Unsichtbare Seiten auch für Screenreader ausblenden.
-   Beide bleiben im Raster und bestimmen gemeinsam die Kartenhöhe. */
+   Beide Seiten teilen sich die feste Höhe; langer Text scrollt darin. */
 .fh-flipcard-back {
   transform: rotateY(180deg);
   visibility: hidden;
@@ -871,6 +869,7 @@ select:focus,
 .fh-flipcard .fh-flipcard-image {
   padding: 0 !important;
   border-top: 1px solid var(--fh-line-soft) !important;
+  overflow: hidden;
 }
 
 .fh-flipcard-image img {

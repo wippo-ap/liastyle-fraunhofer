@@ -99,7 +99,7 @@ Du benötigst **einen Browser** und ein Beispiel aus deinem Arbeitsalltag.
 
 | Klasse | Verwendung |
 | --- | --- |
-| `fh-flipcard-grid` | Optionales Raster um mehrere Karten; die Spaltenzahl passt sich der verfügbaren Breite an. |
+| `fh-flipcard-grid` | Optionales Raster mit gleich hohen Karten; die Spaltenzahl passt sich der verfügbaren Breite an. |
 | `fh-flipcard` | Am `<details>`-Element einer einzelnen Karte. |
 | `fh-flipcard-inner` | Umschließt beide Seiten innerhalb von `<summary>` und übernimmt die Drehung. |
 | `fh-flipcard-front` | Vorderseite mit Text oder Bild. |
@@ -135,11 +135,11 @@ Eine Bildantwort auf der Rückseite sieht entsprechend so aus:
 <span class="fh-flipcard-back fh-flipcard-image"><img src="PFAD_ZUM_ANTWORTBILD" alt="Beschreibung der Bildantwort"></span>
 ```
 
-Text–Text, Bild–Text, Text–Bild und Bild–Bild sind möglich. Bilder füllen die Kartenfläche und werden bei Bedarf zugeschnitten. Für die vollständige Darstellung eines Bildes kannst du am `<img>` `style="object-fit: contain"` ergänzen. Textseiten erhalten einen grünen oberen Rand; längerer Text vergrößert beide Seiten gleichmäßig. Verwende innerhalb der Seiten Text und Inline-HTML wie `<strong>` oder `<br>`, aber keine Links oder weiteren Bedienelemente. Bei reduzierter Bewegung in den Systemeinstellungen entfällt die Dreh-Animation.
+Text–Text, Bild–Text, Text–Bild und Bild–Bild sind möglich. Bilder füllen die Kartenfläche und werden bei Bedarf zugeschnitten. Für die vollständige Darstellung eines Bildes kannst du am `<img>` `style="object-fit: contain"` ergänzen. Textseiten erhalten einen grünen oberen Rand. Alle Karten im Raster sind gleich hoch, auch über mehrere Zeilen hinweg. Langer Text lässt sich auf beiden Seiten mit Mausrad, Trackpad oder Wischbewegung innerhalb der Karte scrollen; kurze Texte bleiben vertikal zentriert. Die gemeinsame Höhe beträgt standardmäßig `32rem` und wird über `--fh-flipcard-height` am Raster festgelegt. Einzelne Karten ohne Raster verwenden ebenfalls `32rem`. Verwende innerhalb der Seiten Text und Inline-HTML wie `<strong>` oder `<br>`, aber keine Links oder weiteren Bedienelemente. Bei reduzierter Bewegung in den Systemeinstellungen entfällt die Dreh-Animation.
 
 Mit **Tab** wird die Karte fokussiert; **Enter** oder **Leertaste** wechseln zwischen Vorder- und Rückseite. Ein sichtbarer Fokusrahmen kennzeichnet die ausgewählte Karte. Soll zunächst die Rückseite erscheinen, ergänze `open` am `<details class="fh-flipcard">`. Jede Karte lässt sich unabhängig umdrehen; `fh-accordion` wird dafür nicht zusätzlich benötigt. Das Symbol `⟳` muss wie im Muster im HTML stehen und wird nicht automatisch ergänzt.
 
-Die [lokale Flipcard-Vorschau](http://localhost:3000/liascript/index.html?http://localhost:3000/preview.md#6) zeigt Text–Text, Bild–Text und Text–Bild mit dem vorhandenen Beispielbild. Ausführliche Autorenregeln und ein Beispiel mit mehreren Karten stehen in [fraunhofer-liastyle-V2.md](fraunhofer-liastyle-V2.md), Abschnitt 5.9.
+Die [lokale Flipcard-Vorschau](http://localhost:3000/liascript/index.html?http://localhost:3000/preview.md#6) zeigt Text–Text, Bild–Text und Text–Bild mit dem vorhandenen Beispielbild sowie lange Texte zum Prüfen des Scrollens auf Vorder- und Rückseite. Ausführliche Autorenregeln und ein Beispiel mit mehreren Karten stehen in [fraunhofer-liastyle-V2.md](fraunhofer-liastyle-V2.md), Abschnitt 5.9.
 
 **Modulübersicht:** Ersetze die Platzhalter für Linkziele und Bildpfad. Verwende für Kursabschnitte die passenden LiaScript-Linkziele deines Kurses. Die erste Kachel enthält ein Bild, die zweite zeigt die Variante ohne Bild.
 
