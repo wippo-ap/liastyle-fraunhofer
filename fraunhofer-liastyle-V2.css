@@ -266,9 +266,57 @@ hr {
 --------------------------------------------------------- */
 
 
-/* Allgemeine Toolbar */
+/* Das Kurslogo bleibt unabhängig von der Fensterbreite gleich groß.
+   Die feste Höhe liegt in der Größenordnung der Toolbar-Symbole;
+   die automatische Breite erhält die Proportionen der Wortmarke. */
+#lia-toolbar-nav .lia-header__middle {
+  flex: 0 0 auto !important;
+  align-items: center !important;
+}
 
+#lia-toolbar-nav .lia_header__logo {
+  height: 3.2rem !important;
+  width: auto !important;
+  max-height: none !important;
+  max-width: none !important;
+  flex-shrink: 0 !important;
+  object-fit: contain !important;
+}
 
+/* Nur das Sprachkürzel gestalten; die Icon-Schrift der übrigen
+   Toolbar-Symbole muss erhalten bleiben. */
+#lia-toolbar-nav .lia-support-menu__item--lang > button > .notranslate {
+  font-family: var(--fh-font) !important;
+  font-size: 1.8rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+}
+
+/* In der Desktop-Kopfzeile die allgemeinen ul-/li-Abstände aufheben.
+   Flexbox zentriert Symbole und Sprachkürzel ohne Text-Baseline-Versatz.
+   Unter 64em verwendet LiaScript stattdessen ein seitliches Menü. */
+@media screen and (min-width: 64em) {
+  #lia-toolbar-nav .lia-support-menu__nav {
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: center !important;
+  }
+
+  #lia-toolbar-nav .lia-support-menu__nav > .lia-support-menu__item {
+    margin: 0 !important;
+  }
+
+  #lia-toolbar-nav .lia-support-menu__item > button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  #lia-toolbar-nav .lia-support-menu__item > button > .lia-btn__icon {
+    line-height: 1 !important;
+  }
+}
 
 
 /* ---------------------------------------------------------
@@ -317,7 +365,7 @@ hr {
   border-bottom: none !important;
   border-top: 1px solid var(--fh-line) !important;
   box-shadow: none !important;
-  margin: 2rem 0 0 0 !important;
+  margin: 2rem 0 !important;
   padding: 1.4rem 0 !important;
   color: var(--fh-text) !important;
 }
@@ -686,7 +734,183 @@ select:focus,
 
 
 /* ---------------------------------------------------------
-   19. Responsives Verhalten
+   19. Flipcards
+   Beide Seiten stehen im summary, damit die gesamte Karte auch
+   nach dem Umdrehen per Klick, Enter oder Leertaste bedienbar bleibt.
+   Verwendung:
+
+   <details class="fh-flipcard">
+     <summary>
+       <span class="fh-flipcard-inner">
+         <span class="fh-flipcard-front">Frage</span>
+         <span class="fh-flipcard-back">Antwort</span>
+       </span>
+       <span class="fh-flipcard-icon" aria-hidden="true">⟳</span>
+     </summary>
+   </details>
+
+   Bildseite: zusätzlich fh-flipcard-image an der jeweiligen Seite
+   setzen und den Text durch <img src="bild.jpg" alt="Beschreibung">
+   ersetzen. Mehrere Karten mit fh-flipcard-grid umschließen.
+--------------------------------------------------------- */
+
+.fh-flipcard-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)) !important;
+  gap: 2rem !important;
+  margin: 2rem 0 2.4rem !important;
+}
+
+.fh-flipcard {
+  width: 100% !important;
+  max-width: 32rem !important;
+  min-width: 0 !important;
+  margin: 2rem 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+.fh-flipcard-grid .fh-flipcard {
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+.fh-flipcard > summary {
+  display: block !important;
+  position: relative !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--fh-text) !important;
+  list-style: none !important;
+  cursor: pointer !important;
+  perspective: 1200px;
+}
+
+.fh-flipcard > summary::-webkit-details-marker {
+  display: none !important;
+}
+
+.fh-flipcard > summary::before,
+.fh-flipcard > summary::after {
+  content: none !important;
+}
+
+.fh-flipcard > summary:focus-visible {
+  outline: 3px solid var(--fh-green-dark) !important;
+  outline-offset: 5px !important;
+}
+
+.fh-flipcard-inner {
+  display: grid !important;
+  width: 100%;
+  min-width: 0;
+  min-height: 24rem;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+
+/* Quadratische Mindestfläche; längere Texte dürfen die Höhe erweitern. */
+.fh-flipcard-inner::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  align-self: start;
+  pointer-events: none;
+}
+
+.fh-flipcard[open] .fh-flipcard-inner {
+  transform: rotateY(180deg);
+}
+
+.fh-flipcard-front,
+.fh-flipcard-back {
+  display: block !important;
+  align-content: center !important;
+  grid-area: 1 / 1;
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 4.5rem 1.8rem 2rem !important;
+  border: 1px solid var(--fh-line-soft) !important;
+  border-top: 5px solid var(--fh-green) !important;
+  background: var(--fh-surface) !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.07);
+  color: var(--fh-text) !important;
+  font-family: var(--fh-font) !important;
+  font-size: clamp(16px, 1.6vw, 26px) !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+  text-align: left !important;
+  overflow-wrap: anywhere;
+  backface-visibility: hidden;
+  transition: visibility 0s linear 0.2s;
+}
+
+/* Unsichtbare Seiten auch für Screenreader ausblenden.
+   Beide bleiben im Raster und bestimmen gemeinsam die Kartenhöhe. */
+.fh-flipcard-back {
+  transform: rotateY(180deg);
+  visibility: hidden;
+}
+
+.fh-flipcard[open] .fh-flipcard-front {
+  visibility: hidden;
+}
+
+.fh-flipcard[open] .fh-flipcard-back {
+  visibility: visible;
+}
+
+.fh-flipcard .fh-flipcard-image {
+  padding: 0 !important;
+  border-top: 1px solid var(--fh-line-soft) !important;
+}
+
+.fh-flipcard-image img {
+  position: absolute !important;
+  inset: 0;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  margin: 0 !important;
+  object-fit: cover;
+}
+
+.fh-flipcard-icon {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid !important;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--fh-text) !important;
+  font-size: 2rem !important;
+  line-height: 1 !important;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fh-flipcard-inner,
+  .fh-flipcard-front,
+  .fh-flipcard-back {
+    transition: none;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   20. Responsives Verhalten
 --------------------------------------------------------- */
 
 @media screen and (max-width: 1024px) {
@@ -758,7 +982,7 @@ select:focus,
 
 
 /* ---------------------------------------------------------
-   20. Debug-Hilfe
+   21. Debug-Hilfe
    Zum Testen einkommentieren:
 
    .fh-accordion,
@@ -768,8 +992,10 @@ select:focus,
 --------------------------------------------------------- */
 
 /* LiaScript kann mehrere direkt aufeinanderfolgende HTML-Elemente
-   in einen Absatz-Wrapper einschließen. Für Card-Grids soll dieser
-   Wrapper kein eigenes Layout-Element sein. */
-.fh-card-grid > p.lia-paragraph:has(> .fh-tile) {
+   in einen Absatz-Wrapper einschließen. In Kartenrastern und zwischen
+   Flipcard-Seiten darf dieser kein eigenes Layout-Element sein. */
+.fh-card-grid > p.lia-paragraph:has(> .fh-tile),
+.fh-flipcard-grid > p.lia-paragraph:has(> .fh-flipcard),
+.fh-flipcard-inner > p.lia-paragraph {
   display: contents !important;
 }

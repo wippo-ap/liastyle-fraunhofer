@@ -28,7 +28,7 @@ Das Terminal bleibt während der Arbeit geöffnet. Mit `Ctrl+C` beendest du den 
 
 1. `fraunhofer-liastyle-V2.css` bearbeiten und speichern.
 2. Die Vorschau aktualisiert sich durch den Live-Modus automatisch. Falls der Browser eine Änderung noch nicht zeigt, die Seite neu laden (`Cmd+Shift+R` auf dem Mac).
-3. Im Testkurs Typografie, Boxen, Akkordeons, Kacheln, Hero und Quizze prüfen. Auch eine schmale Fensterbreite, Hover und Tastaturfokus ausprobieren.
+3. Im Testkurs Typografie, Boxen, Akkordeons, Kacheln, Flipcards, Hero und Quizze prüfen. Auch eine schmale Fensterbreite, Hover und Tastaturfokus ausprobieren.
 
 `preview.md` bindet die vorhandene CSS-Datei über `link:` direkt ein; es gibt keine zweite CSS-Kopie. Zum Vergleich mit V1 dort den Dateinamen ändern. Weitere eigene Testbeispiele kannst du direkt in `preview.md` ergänzen.
 
@@ -53,6 +53,7 @@ Der relative CSS-Pfad setzt voraus, dass Kursdatei und Stylesheet im selben Ordn
 | Voraussetzungen oder einen Hinweis zeigen | `fh-note`: weiße Box mit dünnem grauem Rahmen. | „Setze die Voraussetzungen in einen Hinweis mit `fh-note`. “ |
 | Einen Arbeitsauftrag als Karte zeigen | `fh-card`: weiße Inhaltskarte mit hellem Rahmen; Überschriften ohne oberen Zusatzabstand, H1 ohne schwarzen Balken. | „Gestalte den Praxisauftrag als `fh-card` mit Überschrift und Schrittliste.“ |
 | Zusatzwissen aufklappbar machen | `fh-accordion` auf `<details>` und `fh-accordion-content` für den Inhalt: kräftiger Titel, Trennlinien und eingerückter Inhalt auf breiten Bildschirmen. | „Erstelle drei FAQ-Akkordeons mit `fh-accordion` und `fh-accordion-content`. Öffne das erste anfangs mit `open`. “ |
+| Text oder Bild auf umdrehbaren Karten zeigen | `fh-flipcard` auf `<details>`: Vorder- und Rückseite per Klick oder Tastatur wechseln. `fh-flipcard-grid` ordnet mehrere Karten an. | „Erstelle drei Flipcards mit einer Frage vorne und Text oder Bild als Antwort hinten.“ |
 | Mehrere Module als Übersicht zeigen | `fh-card-grid`: Raster für Kacheln, auf schmalen Bildschirmen einspaltig. | „Ordne die drei Modulkacheln in einem `fh-card-grid` an.“ |
 | Ein Modul als Ganzes verlinken | `fh-tile` auf `<a>`: klickbare Kachel mit Rahmen, leichter Bewegung und Schatten beim Hover; ergänzt „Mehr erfahren →“ automatisch. | „Erstelle pro Modul eine verlinkte `fh-tile` mit Bild, Titel und Kurzbeschreibung.“ |
 | Eine Kachel ohne Bild verwenden | `fh-tile-no-image` zusätzlich zu `fh-tile`: geringere Mindesthöhe und angepasster Textabstand; das Bild im HTML weglassen. | „Erstelle die Modulkacheln ohne Bilder mit `class="fh-tile fh-tile-no-image"`. “ |
@@ -93,6 +94,52 @@ Du benötigst **einen Browser** und ein Beispiel aus deinem Arbeitsalltag.
 </div>
 </details>
 ```
+
+**Flipcard:** Die gesamte Karte lässt sich per Klick, Enter oder Leertaste umdrehen. Beide Seiten stehen innerhalb von `<summary>`; zusätzliches JavaScript und eindeutige IDs sind nicht nötig. Kopiere für weitere Karten das komplette `<details>`-Element. `fh-flipcard-grid` ist der optionale Rahmen für mehrere Karten.
+
+| Klasse | Verwendung |
+| --- | --- |
+| `fh-flipcard-grid` | Optionales Raster um mehrere Karten; die Spaltenzahl passt sich der verfügbaren Breite an. |
+| `fh-flipcard` | Am `<details>`-Element einer einzelnen Karte. |
+| `fh-flipcard-inner` | Umschließt beide Seiten innerhalb von `<summary>` und übernimmt die Drehung. |
+| `fh-flipcard-front` | Vorderseite mit Text oder Bild. |
+| `fh-flipcard-back` | Rückseite mit Text oder Bild. |
+| `fh-flipcard-image` | Zusatzklasse an einer Bildseite; füllt die Seite mit dem enthaltenen `<img>`. |
+| `fh-flipcard-icon` | Umschalt-Symbol als Geschwisterelement von `fh-flipcard-inner`, ebenfalls im `<summary>`. |
+
+```html
+<div class="fh-flipcard-grid">
+
+<details class="fh-flipcard">
+<summary>
+<span class="fh-flipcard-inner">
+<span class="fh-flipcard-front">Deine Frage auf der Vorderseite.</span>
+<span class="fh-flipcard-back">Deine Antwort auf der Rückseite.</span>
+</span>
+<span class="fh-flipcard-icon" aria-hidden="true">⟳</span>
+</summary>
+</details>
+
+</div>
+```
+
+Für ein Bild ersetzt du die jeweilige Seite durch dieses Muster. Für ein Bild auf der Rückseite verwende `fh-flipcard-back` statt `fh-flipcard-front`:
+
+```html
+<span class="fh-flipcard-front fh-flipcard-image"><img src="PFAD_ZUM_BILD" alt="Beschreibung des Bildinhalts"></span>
+```
+
+Eine Bildantwort auf der Rückseite sieht entsprechend so aus:
+
+```html
+<span class="fh-flipcard-back fh-flipcard-image"><img src="PFAD_ZUM_ANTWORTBILD" alt="Beschreibung der Bildantwort"></span>
+```
+
+Text–Text, Bild–Text, Text–Bild und Bild–Bild sind möglich. Bilder füllen die Kartenfläche und werden bei Bedarf zugeschnitten. Für die vollständige Darstellung eines Bildes kannst du am `<img>` `style="object-fit: contain"` ergänzen. Textseiten erhalten einen grünen oberen Rand; längerer Text vergrößert beide Seiten gleichmäßig. Verwende innerhalb der Seiten Text und Inline-HTML wie `<strong>` oder `<br>`, aber keine Links oder weiteren Bedienelemente. Bei reduzierter Bewegung in den Systemeinstellungen entfällt die Dreh-Animation.
+
+Mit **Tab** wird die Karte fokussiert; **Enter** oder **Leertaste** wechseln zwischen Vorder- und Rückseite. Ein sichtbarer Fokusrahmen kennzeichnet die ausgewählte Karte. Soll zunächst die Rückseite erscheinen, ergänze `open` am `<details class="fh-flipcard">`. Jede Karte lässt sich unabhängig umdrehen; `fh-accordion` wird dafür nicht zusätzlich benötigt. Das Symbol `⟳` muss wie im Muster im HTML stehen und wird nicht automatisch ergänzt.
+
+Die [lokale Flipcard-Vorschau](http://localhost:3000/liascript/index.html?http://localhost:3000/preview.md#6) zeigt Text–Text, Bild–Text und Text–Bild mit dem vorhandenen Beispielbild. Ausführliche Autorenregeln und ein Beispiel mit mehreren Karten stehen in [fraunhofer-liastyle-V2.md](fraunhofer-liastyle-V2.md), Abschnitt 5.9.
 
 **Modulübersicht:** Ersetze die Platzhalter für Linkziele und Bildpfad. Verwende für Kursabschnitte die passenden LiaScript-Linkziele deines Kurses. Die erste Kachel enthält ein Bild, die zweite zeigt die Variante ohne Bild.
 
@@ -171,10 +218,11 @@ Die folgenden `lia-`-Klassen sind Selektoren für die von LiaScript erzeugte Obe
 | `lia-h1`, `lia-h2`, `lia-h3` | Gestaltung der Überschriften, zusätzlich zu den HTML-Überschriften. |
 | `lia-p`, `lia-list`, `lia-link` | Fließtext, Listen und Links. |
 | `lia-toc`, `lia-search`, `lia-toc-search`, `lia-toc__item`, `lia-toc__link`, `lia-separator` | Kompakte linke Navigation, Suchfeld, Einträge und Trennlinien. |
+| `lia-header__middle`, `lia_header__logo`, `lia-support-menu__nav`, `lia-support-menu__item`, `lia-support-menu__item--lang` | Feste Logohöhe, vertikal zentrierte Desktop-Symbole und Sprachkürzel in der Inhaltsschrift innerhalb von `#lia-toolbar-nav`. |
 | `lia-footer`, `lia-slide-footer`, `lia-progress`, `lia-slide__nav`, `lia-pagination__content` | Grüner Hintergrund und weiße Schrift für die untere Navigation; angepasste Buttons. |
 | `lia-quote`, `lia-code` | Gestaltung von Zitaten und Schrift für Code. |
 | `lia-input`, `lia-quiz` | Eingabefelder mit Fokusdarstellung und Quizcontainer mit grünem Rahmen. |
-| `lia-paragraph` | Technische Korrektur für von LiaScript erzeugte Absatz-Wrapper direkt im Kachelraster, damit die Kacheln korrekt angeordnet werden. |
+| `lia-paragraph` | Technische Korrektur für von LiaScript erzeugte Absatz-Wrapper in Kachel- und Flipcard-Rastern sowie zwischen Flipcard-Seiten. |
 | `icon` | Wird in Teilen der Navigationsregeln ausgenommen, damit Icons nicht wie normaler Navigationstext behandelt werden; kein Inhaltsbaustein. |
 
 Bei Bildschirmbreiten bis 1024 px und bis 768 px passt das CSS unter anderem Folienabstände, Schriftgrößen und Kachelraster an. Dafür sind keine zusätzlichen Klassen nötig. Farben und Schriften werden zentral über CSS-Variablen wie `--fh-green` und `--fh-font` festgelegt; diese Variablen sind keine Klassen.

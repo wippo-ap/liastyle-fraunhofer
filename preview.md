@@ -1,6 +1,7 @@
 <!--
 author: CSS-Test
 language: de
+icon: https://upload.wikimedia.org/wikipedia/de/e/ee/Fraunhofer-Gesellschaft_2009_logo.svg
 link: ./fraunhofer-liastyle-V2.css
 -->
 
@@ -151,6 +152,8 @@ Prüfe den Abstand zum Titel, die Schriftgröße und die Trennlinien. Klappe bei
 
 </details>
 
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Curabitur pretium tincidunt lacus, vitae facilisis sapien consequat vel. Integer nec odio praesent libero, sed cursus ante dapibus diam. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum vitae justo.
+
 ## Kacheln
 
 **Verwendete Klassen:**
@@ -190,6 +193,48 @@ Prüfe den Abstand zum Titel, die Schriftgröße und die Trennlinien. Klappe bei
 </a>
 
 </div>
+
+## Flipcards
+
+Klicke auf eine Karte, um die Rückseite zu sehen. Ein weiterer Klick zeigt wieder die Vorderseite. Mit der Tastatur: Karte über **Tab** auswählen und mit **Enter** oder **Leertaste** umdrehen.
+
+<div class="fh-flipcard-grid">
+
+<details class="fh-flipcard">
+<summary>
+<span class="fh-flipcard-inner">
+<span class="fh-flipcard-front">Woran erkennt ihr gute Teamarbeit?</span>
+<span class="fh-flipcard-back">An klaren Zielen, offener Kommunikation und gemeinsam getragener Verantwortung.</span>
+</span>
+<span class="fh-flipcard-icon" aria-hidden="true">⟳</span>
+</summary>
+</details>
+
+<details class="fh-flipcard">
+<summary>
+<span class="fh-flipcard-inner">
+<span class="fh-flipcard-front fh-flipcard-image"><img src="preview-assets/module.svg" alt="Grüne Flächen und ein weißer Kreis als gemeinsames Muster"></span>
+<span class="fh-flipcard-back">Verschiedene Perspektiven ergänzen sich – wie die Formen in diesem Bild.</span>
+</span>
+<span class="fh-flipcard-icon" aria-hidden="true">⟳</span>
+</summary>
+</details>
+
+<details class="fh-flipcard">
+<summary>
+<span class="fh-flipcard-inner">
+<span class="fh-flipcard-front">Auch ein Bild kann eine Antwort sein. Drehe diese Karte um.</span>
+<span class="fh-flipcard-back fh-flipcard-image"><img src="preview-assets/module.svg" alt="Abstraktes Muster aus hellgrünen und dunkelgrünen Flächen mit weißem Kreis"></span>
+</span>
+<span class="fh-flipcard-icon" aria-hidden="true">⟳</span>
+</summary>
+</details>
+
+</div>
+
+**Verwendete Klassen:** `fh-flipcard` gestaltet eine einzelne Karte, `fh-flipcard-grid` ordnet mehrere Karten nebeneinander und auf schmalen Bildschirmen untereinander an. `fh-flipcard-inner` enthält die beiden Seiten `fh-flipcard-front` und `fh-flipcard-back`. `fh-flipcard-icon` zeigt das Umschalt-Symbol oben rechts.
+
+**Text oder Bild:** Ergänze für eine Bildseite die Klasse `fh-flipcard-image` an der Vorder- oder Rückseite und ersetze den Text durch ein `<img>` mit Bildpfad und aussagekräftigem `alt`-Text. Beide Seiten können unabhängig voneinander Text oder Bild enthalten, auch Bild–Bild ist möglich. Bilder füllen die Seite aus und werden bei Bedarf zugeschnitten. Längere Texte vergrößern die Karte, ohne beim Umdrehen die Höhe zu ändern.
 
 ## Hero
 

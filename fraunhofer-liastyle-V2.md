@@ -2,6 +2,8 @@
 
 Zielgruppe: KI-basierte Content-Autoren, die LiaScript-Kurse mit diesem Stylesheet erstellen. Maßgeblich ist die Datei `fraunhofer-liastyle-V2.css`, nicht das V1-Stylesheet. Abgleich mit der offiziellen LiaScript-Dokumentation: 07.10.2026.
 
+Die Flipcard-Anleitung wurde am 01.12.2026 mit dem lokalen Stylesheet und den Beispielen in `preview.md` abgeglichen.
+
 ## 1. Grundregeln für den Content-Autor
 
 - Schreibe gewöhnliche Inhalte als LiaScript-Markdown.
@@ -47,7 +49,7 @@ Für diese Inhalte sind keine `fh-*`-Klassen erforderlich. Die Gestaltung greift
 | Tabelle | Pipe-Tabelle mit Kopf- und Trennzeile | Grüne Kopfzeile, weiße Zellen, graue Rahmen |
 | Inline-Code | Ein Wort zwischen einfachen Backticks | Monospace, grauer Hintergrund |
 | Codeblock | Dreifache Backticks mit optionaler Sprache | Dunkler Hintergrund, Monospace |
-| Bild | `![Beschreibung](bilder/beispiel.jpg)` | Keine eigene allgemeine Bildkomponente; Sondergestaltung nur innerhalb von Kacheln |
+| Bild | `![Beschreibung](bilder/beispiel.jpg)` | Keine eigene allgemeine Bildkomponente; Sondergestaltung innerhalb von Kacheln und Flipcards, dort `<img>` verwenden |
 
 LiaScript-Überschriften mit `#` strukturieren Kursabschnitte. Lokale Zwischenüberschriften können in `<section>` oder `<article>` stehen. [LiaScript-Dokumentation: Struktur](https://github.com/LiaScript/docs/blob/master/README.md#structuring)
 
@@ -60,6 +62,8 @@ Quiz, Umfragen, Multimedia, Formeln, Animationen und ausführbarer Code gehören
 `<details>` mit `<summary>` ist bereits als Akkordeon nutzbar. Neu sind hier `.fh-accordion` und `.fh-accordion-content` als Gestaltung. [LiaScript-Dokumentation: Details & Summary](https://github.com/LiaScript/docs/blob/master/README.md#details--summary)
 
 Ebenso sind `<div>`, `<a>`, `<span>`, `<strong>`, `<img>` und `<button>` Standard-HTML. Die unten beschriebenen Kombinationen mit `fh-*`-Klassen bilden die zusätzlichen Autorenbausteine.
+
+Auch Flipcards verwenden `<details>` und `<summary>`. Bei ihnen stehen jedoch beide Kartenseiten **innerhalb** von `<summary>`, damit die gesamte Karte auf beiden Seiten anklickbar bleibt. Den geöffneten Zustand gestaltet das CSS als umgedrehte Karte; zusätzliches JavaScript ist nicht erforderlich.
 
 ## 4. HTML und Markdown kombinieren
 
@@ -288,12 +292,90 @@ Wähle einen Prozess aus deinem Arbeitsalltag und beschreibe ihn in drei Schritt
 
 Die Karte ist kein Link. Für eine komplett anklickbare Karte `.fh-tile` verwenden.
 
+### 5.9 Flipcards: `.fh-flipcard`
+
+**Zweck:** Eine Frage, einen Begriff oder ein Bild auf der Vorderseite zeigen und durch Umdrehen eine Antwort, Erklärung oder ein weiteres Bild aufdecken. Eine Flipcard ist keine bewertete Quizfrage.
+
+**Struktur:** `<details class="fh-flipcard">` enthält ein `<summary>`, darin `fh-flipcard-inner` mit genau einer Vorder- und einer Rückseite. Das Umschalt-Symbol steht nach dem inneren Container, aber weiterhin innerhalb von `<summary>`.
+
+| Bestandteil | Element oder Klasse | Aufgabe |
+| --- | --- | --- |
+| Raster, optional | `<div class="fh-flipcard-grid">` | Ordnet mehrere Karten je nach verfügbarer Breite in einer oder mehreren Spalten an |
+| Karte | `<details class="fh-flipcard">` | Speichert den Umschaltzustand einer einzelnen Karte |
+| Klickfläche | `<summary>` | Ermöglicht Klick, Tippen und Tastaturbedienung auf beiden Seiten |
+| Drehbarer Container | `<span class="fh-flipcard-inner">` | Umschließt Vorder- und Rückseite |
+| Vorderseite | `<span class="fh-flipcard-front">` | Anfangs sichtbarer Text oder Bildinhalt |
+| Rückseite | `<span class="fh-flipcard-back">` | Nach dem Umdrehen sichtbarer Text oder Bildinhalt |
+| Bildvariante | zusätzliche Klasse `fh-flipcard-image` an der jeweiligen Seite | Füllt die Seite mit dem enthaltenen `<img>` |
+| Umschalt-Symbol | `<span class="fh-flipcard-icon" aria-hidden="true">⟳</span>` | Kennzeichnet die Aktion oben rechts; das Symbol muss im HTML enthalten sein |
+
+**Kopierbares Beispiel: Text–Text und Bild–Text.** Ersetze den Bildpfad und den Alternativtext durch Angaben zu deinem eigenen Bild. Ohne den äußeren `fh-flipcard-grid`-Container lässt sich jedes `<details>` auch als einzelne Karte verwenden.
+
+```html
+<div class="fh-flipcard-grid">
+
+<details class="fh-flipcard">
+<summary>
+<span class="fh-flipcard-inner">
+<span class="fh-flipcard-front">Woran erkennt ihr gute Teamarbeit?</span>
+<span class="fh-flipcard-back">An klaren Zielen, offener Kommunikation und gemeinsam getragener Verantwortung.</span>
+</span>
+<span class="fh-flipcard-icon" aria-hidden="true">⟳</span>
+</summary>
+</details>
+
+<details class="fh-flipcard">
+<summary>
+<span class="fh-flipcard-inner">
+<span class="fh-flipcard-front fh-flipcard-image"><img src="bilder/teamarbeit.jpg" alt="Ein Team sammelt gemeinsam Ideen an einer Pinnwand"></span>
+<span class="fh-flipcard-back">Gemeinsam gesammelte Ideen machen unterschiedliche Perspektiven sichtbar.</span>
+</span>
+<span class="fh-flipcard-icon" aria-hidden="true">⟳</span>
+</summary>
+</details>
+
+</div>
+```
+
+**Text–Bild oder Bild–Bild:** Ersetze die Rückseite einer Karte durch eine Bildseite. Die Vorderseite kann unabhängig davon Text oder ebenfalls ein Bild enthalten:
+
+```html
+<span class="fh-flipcard-back fh-flipcard-image"><img src="bilder/loesung.jpg" alt="Beschreibung der im Bild gezeigten Lösung"></span>
+```
+
+**Darstellung und Bedienung:**
+
+- Textseiten haben eine weiße Fläche, einen grünen oberen Rand, einen dünnen grauen Rahmen und einen leichten Schatten. Bilder füllen ihre Seite ohne grünen oberen Rand aus.
+- Vorder- und Rückseite bestimmen gemeinsam die Kartenhöhe. Längerer Text vergrößert die Karte; beim Umdrehen bleibt ihre Höhe gleich.
+- Ein Klick oder Tippen dreht die Karte um, ein weiterer zeigt wieder die Vorderseite. Mit **Tab** wird die Karte ausgewählt, mit **Enter** oder **Leertaste** umgedreht. Der Tastaturfokus erhält einen sichtbaren Rahmen.
+- Jede Karte lässt sich unabhängig umdrehen. Mit `<details class="fh-flipcard" open>` wird zunächst die Rückseite angezeigt.
+- Die jeweils andere Seite ist ausgeblendet, auch für Screenreader. Das rein dekorative Umschalt-Symbol erhält `aria-hidden="true"`.
+- Bei der Systemeinstellung für reduzierte Bewegung entfällt die Dreh-Animation; das Umschalten funktioniert weiterhin.
+
+**Regeln für den Content-Autor:**
+
+- Beide Seiten müssen im selben `fh-flipcard-inner` und dieser innerhalb von `<summary>` bleiben. Die Rückseite nicht wie einen Akkordeoninhalt hinter `</summary>` setzen und die Karte nicht zusätzlich mit `fh-accordion` versehen.
+- In den Seiten normalen Text oder Inline-HTML wie `<strong>`, `<em>` und `<br>` verwenden. Keine Markdown-Absätze, Überschriften, Listen, Links oder weiteren Bedienelemente in die Klickfläche einfügen.
+- Für eine Bildseite immer `fh-flipcard-front` beziehungsweise `fh-flipcard-back` **und** `fh-flipcard-image` verwenden. Das Bild als `<img>` mit gültigem `src` und aussagekräftigem `alt` schreiben.
+- Bilder werden mit `object-fit: cover` zugeschnitten. Wichtige Inhalte nicht am Bildrand platzieren. Falls die gesamte Abbildung sichtbar sein muss, ist `style="object-fit: contain"` am `<img>` möglich; dabei können freie Flächen entstehen.
+- Für weitere Karten den vollständigen `<details>`-Block kopieren. Keine eigenen IDs, Checkboxen, Skripte oder Klick-Handler ergänzen.
+- Einen kurzen Bedienhinweis vor die Karten setzen, etwa: „Klicke auf eine Karte, um die Rückseite zu sehen. Mit der Tastatur: Tab, dann Enter oder Leertaste.“
+
+`preview.md` enthält im Abschnitt **Flipcards** drei funktionsfähige Beispiele mit Text–Text, Bild–Text und Text–Bild. Diese verwenden das mitgelieferte Bild `preview-assets/module.svg`.
+
 ## 6. Vollständiger Katalog der eigenen CSS-Klassen
 
 | Klasse | Typ | Verwendung |
 | --- | --- | --- |
 | `fh-accordion` | Eigenständiger Baustein | Am `<details>` |
 | `fh-accordion-content` | Unterelement | Inhaltscontainer innerhalb des Akkordeons |
+| `fh-flipcard-grid` | Layoutcontainer | Optionales Raster um mehrere Flipcards |
+| `fh-flipcard` | Eigenständiger Baustein | Am `<details>` der umdrehbaren Karte |
+| `fh-flipcard-inner` | Unterelement | Umschließt beide Seiten innerhalb von `<summary>` |
+| `fh-flipcard-front` | Unterelement | Vorderseite der Karte |
+| `fh-flipcard-back` | Unterelement | Rückseite der Karte |
+| `fh-flipcard-image` | Zusatzklasse | Zusammen mit der Vorder- oder Rückseitenklasse für ein flächiges Bild |
+| `fh-flipcard-icon` | Unterelement | Umschalt-Symbol innerhalb von `<summary>` |
 | `fh-card-grid` | Layoutcontainer | Umschließt die Kacheln |
 | `fh-tile` | Eigenständiger Baustein | Am anklickbaren `<a>` |
 | `fh-tile-content` | Unterelement | Inhaltscontainer innerhalb der Kachel |
@@ -306,6 +388,7 @@ Die Karte ist kein Link. Für eine komplett anklickbare Karte `.fh-tile` verwend
 | `fh-button` | Gestaltungsklasse | Vorzugsweise an Links |
 | `fh-hero` | Layoutcontainer | Einleitung mit H1, H2 oder H3 und Strich darunter |
 | `fh-card` | Eigenständiger Baustein | Nicht klickbare Inhaltskarte |
+| `fh-question` | Gestaltungsklasse | Klassenkommentar vor einem Quiz-Frageabsatz; gestaltet Abstand und Fettschrift |
 
 Die CSS-Variablen `--fh-*` sind Designwerte und keine Autorenklassen. Auch `:hover`, `[open]`, `::before` und `::after` sind Zustände beziehungsweise CSS-Pseudoelemente; sie werden nicht als Klassen eingetragen.
 
@@ -319,6 +402,7 @@ Die CSS-Variablen `--fh-*` sind Designwerte und keine Autorenklassen. Auch `:hov
 | Einen Tipp ergänzen | `fh-box-soft` |
 | Voraussetzungen oder Organisation nennen | `fh-note` |
 | Zusatzwissen aufklappbar anbieten | `fh-accordion` |
+| Frage oder Bild durch eine Antwort auf der Rückseite ergänzen | `fh-flipcard`, optional in `fh-flipcard-grid` |
 | Mehrere Module verlinken | `fh-card-grid` mit `fh-tile` |
 | Eine einzelne Aktion verlinken | `fh-button` |
 | Einen Arbeitsauftrag gruppieren | `fh-card` |
@@ -330,6 +414,9 @@ Vor der Ausgabe prüfen:
 - Sind alle Container geschlossen und alle Linkziele und Bildpfade gültig?
 - Enthält jede Kachel `fh-tile-content` und einen aussagekräftigen Titel?
 - Enthält jedes Akkordeon `<summary>` und `fh-accordion-content`?
+- Enthält jede Flipcard beide Seiten in `fh-flipcard-inner` innerhalb von `<summary>` und das Umschalt-Symbol als separates Geschwisterelement?
+- Haben Flipcard-Bildseiten die Zusatzklasse `fh-flipcard-image`, einen gültigen Bildpfad und einen passenden Alternativtext?
+- Sind die Flipcards per Klick und Tastatur bedienbar, und bleiben längere Texte bei schmaler Ansicht lesbar?
 - Werden automatisch erzeugte Pfeile und „Mehr erfahren →“ nicht verdoppelt?
 - Ist gewöhnlicher Inhalt weiterhin als Markdown geschrieben?
 
